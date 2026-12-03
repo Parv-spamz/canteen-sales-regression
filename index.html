@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <title>Canteen Sales Regression</title>
+    <link rel="icon" type="image/svg+xml" href="assets/banner.svg" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.13.0/build/stlite.css"
+    />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+      html, body, #root {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        background: #1d2823;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      /* Splash screen while Pyodide and WebAssembly packages load */
+      .loading-splash {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 2rem;
+        text-align: center;
+        background:
+          radial-gradient(ellipse 34% 75% at 0% 45%, #0c1511 0%, transparent 100%),
+          radial-gradient(ellipse 30% 70% at 100% 40%, #101b15 0%, transparent 100%),
+          radial-gradient(ellipse 55% 38% at 50% 105%, #b79f9c 0%, transparent 100%),
+          radial-gradient(ellipse 70% 40% at 50% -5%, #5f7090 0%, transparent 100%),
+          #1d2823;
+        color: #F5F7F4;
+      }
+
+      .loading-card {
+        background: rgba(22, 30, 26, 0.65);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 24px;
+        padding: 2.5rem 3rem;
+        max-width: 480px;
+        box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 9999px;
+        background: #111613;
+        color: #7CE0A3;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 1.2rem;
+        border: 1px solid rgba(124, 224, 163, 0.25);
+      }
+
+      .loading-title {
+        font-size: 1.85rem;
+        font-weight: 800;
+        margin: 0 0 0.5rem 0;
+        letter-spacing: -0.03em;
+        color: #FFFFFF;
+      }
+
+      .loading-subtitle {
+        font-size: 0.95rem;
+        color: rgba(245, 247, 244, 0.7);
+        margin: 0 0 1.8rem 0;
+        line-height: 1.5;
+      }
+
+      .spinner-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        color: #7CE0A3;
+        font-size: 0.88rem;
+        font-weight: 500;
+      }
+
+      .spinner {
+        width: 22px;
+        height: 22px;
+        border: 2.5px solid rgba(124, 224, 163, 0.2);
+        border-top-color: #7CE0A3;
+        border-radius: 50%;
+        animation: spin 0.9s linear infinite;
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="loading-splash">
+        <div class="loading-card">
+          <div class="badge">Machine Learning Dashboard</div>
+          <h1 class="loading-title">Canteen Sales Regression</h1>
+          <p class="loading-subtitle">
+            Sales analytics & 7-day demand forecasting powered by scikit-learn Random Forest.
+          </p>
+          <div class="spinner-container">
+            <div class="spinner"></div>
+            <span>Starting WebAssembly Python runtime...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module">
+      import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.13.0/build/stlite.js";
+
+      mount(
+        {
+          entrypoint: "app.py",
+          files: {
+            "app.py": { url: "./app.py" },
+            "src/data_processing.py": { url: "./src/data_processing.py" },
+            "src/analytics.py": { url: "./src/analytics.py" },
+            "src/model.py": { url: "./src/model.py" },
+            "data/canteen_sales.csv": { url: "./data/canteen_sales.csv" },
+            "data/trained_model.joblib": { url: "./data/trained_model.joblib" },
+            ".streamlit/config.toml": {
+              data: `[theme]
+base = "light"
+primaryColor = "#0071E3"
+backgroundColor = "#EDF2F7"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F172A"
+font = "sans serif"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+`
+            }
+          },
+          requirements: ["pandas", "numpy", "scikit-learn", "plotly", "joblib"],
+          streamlitConfig: {
+            "theme.base": "light",
+            "theme.primaryColor": "#0071E3",
+            "theme.backgroundColor": "#EDF2F7",
+            "theme.secondaryBackgroundColor": "#FFFFFF",
+            "theme.textColor": "#0F172A",
+            "theme.font": "sans serif",
+            "server.headless": true,
+            "browser.gatherUsageStats": false
+          }
+        },
+        document.getElementById("root")
+      );
+    </script>
+  </body>
+</html>
